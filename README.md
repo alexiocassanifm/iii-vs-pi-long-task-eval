@@ -1,6 +1,6 @@
 # iii vs pi on one long coding task, with faults
 
-A small, reproducible eval of two coding-agent harnesses driving the **same local model** through one long task:
+A small, reproducible eval of two agent loops driving the **same local model** through one long coding task: pi, and the default `harness` worker of iii.
 8 bug tickets in one session, on a synthetic Python repo, with an optional crash and model outage injected mid-run.
 
 - **pi** 1.4.0 (CLI coding agent, session file, 4 default tools)
@@ -9,6 +9,21 @@ A small, reproducible eval of two coding-agent harnesses driving the **same loca
 - Hardware of the published runs: Apple M4 Max, 36 GB, macOS
 
 This is one team's measurement on one machine with k = 3. Read the [Caveats](#caveats) before quoting any number.
+
+## What this measures (and what it does not)
+
+iii is not a coding harness. It is a language-agnostic engine: workers register functions, and any function can call
+or observe any other. Its `harness` worker is one agent loop built on top of it. This eval compares **that default
+harness worker (1.21.0, default system prompt) with pi on one coding task**. It is not a verdict on iii as an engine,
+and not "iii vs pi" as competing harnesses.
+
+After the first release, Mike Piccolo of iii [replied](https://x.com/mfpiccolo/status/2134023066774585466) (18 Dec 2026):
+the token gap is real and comes from the default prompt, which is heavy for this kind of job and which they are
+reducing; and iii's own harness is set up to delegate to pi, Claude Code, Codex and others, so for a job like this
+one handing it to pi would be a perfectly good way to use iii. iii publishes a `pi` worker
+([registry](https://iii.dev/registry/workers/pi)) that exposes pi as functions such as `pi::run` and `pi::task`.
+**That setup (iii orchestrating pi) was not tested here.** A follow-up with an "iii delegating to pi" arm and a
+short-prompt arm is under consideration.
 
 ## Layout
 
