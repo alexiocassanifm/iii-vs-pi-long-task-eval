@@ -1,0 +1,102 @@
+{
+ "run_id": "20261217-010437_L1_iii_r3",
+ "cond": "L1",
+ "harness": "iii",
+ "rep": 3,
+ "issues": [
+  "i1",
+  "i2",
+  "i3",
+  "i4",
+  "i5",
+  "i6",
+  "i7",
+  "i8"
+ ],
+ "cap_s": 5400.0,
+ "before": {
+  "time": "2026-12-17T01:04:37",
+  "swap": "total = 9216.00M  used = 7916.75M  free = 1299.25M  (encrypted)",
+  "free_gb": 8.69,
+  "available_gb": 25.94,
+  "memory_pressure": "System-wide memory free percentage: 85%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 1.19 1.96 2.28 }"
+ },
+ "server_flags": "--jinja -c 49152 -fa on -np 1 --metrics --port 8080",
+ "n_ctx": 49152,
+ "after_load": {
+  "time": "2026-12-17T01:04:40",
+  "swap": "total = 9216.00M  used = 7908.75M  free = 1307.25M  (encrypted)",
+  "free_gb": 0.9,
+  "available_gb": 4.31,
+  "memory_pressure": "System-wide memory free percentage: 20%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 1.18 1.95 2.27 }"
+ },
+ "declared_models": [
+  {
+   "context_window": 49152,
+   "id": "~/models/Inkling-2-Mini-IQ4_NL.gguf",
+   "max_output_tokens": 8192,
+   "provider": "llamacpp",
+   "supports_structured_output": true,
+   "supports_tools": true,
+   "supports_vision": false
+  }
+ ],
+ "final_status": {
+  "children": [],
+  "expects_wake": false,
+  "open_asks": 0,
+  "result": "Tutti i 8 ticket sono chiusi e la suite completa passa (3 test OK).\n\n## Riepilogo\n\n| Ticket | Modifica | Verificato |\n|--------|----------|------------|\n| **i1** | `fasce.py`: domenica \u2192 F3 a qualsiasi ora (prima dei controlli orari) | \u2713 (domenica 10h/2h \u2192 F3, sabato 10h \u2192 F2) |\n| **i2** | `clienti.py`: `anni_pieni` conta gli anniversari **compiuti** (non `oggi.year - inizio.year`); Feb 29 \u2192 Feb 28 nei non-bisestile | \u2713 C0004: 2026-01-10\u21923, 2026-12-20\u21924, 2027-01-10\u21924 |\n| **i3** | `mora.py`: `penale` = `min(importo * mensile * mesi, importo * MORA_TETTO)`; `mesi <= 0` \u2192 0 | \u2713 10 mesi \u2192 tetto 10 \u2026(truncated; use verbose: true for the full result)",
+  "result_error": null,
+  "session_id": "s_80c7b51c086b496abe5021b38287af30",
+  "status": "completed",
+  "step": 63,
+  "turn_count": 64,
+  "turn_id": "t_30331a9a075448f59d99805fc5f45b04"
+ },
+ "t0": 1797465885.603572,
+ "t1": 1797468156.656132,
+ "status": "completed",
+ "session_id": "s_80c7b51c086b496abe5021b38287af30",
+ "working_dir_seen": "~/Projects/iii-long-run/ws/20261217-010437_L1_iii_r3/brentaluce-repo",
+ "slept_s": 0,
+ "server_alive_at_end": true,
+ "after": {
+  "time": "2026-12-17T01:42:37",
+  "swap": "total = 9216.00M  used = 8403.69M  free = 812.31M  (encrypted)",
+  "free_gb": 9.28,
+  "available_gb": 26.77,
+  "memory_pressure": "System-wide memory free percentage: 85%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 1.83 2.23 2.24 }"
+ },
+ "gpu_errors": [],
+ "infra_error": false,
+ "wall_s": 2271.1,
+ "hidden": {
+  "i1": true,
+  "i2": true,
+  "i3": true,
+  "i4": true,
+  "i5": true,
+  "i6": true,
+  "i7": false,
+  "i8": true
+ },
+ "solved": 7,
+ "total": 8,
+ "public_ok": true,
+ "passed": false,
+ "failure_logs": {
+  "i7": "F..\n======================================================================\nFAIL: test_festivi_fissi_feriali (__main__.I7.test_festivi_fissi_feriali)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/t_/_d86ykpd5f18d1fsy3r81by00000gn/T/tmp7beodb8j/test_i7.py\", line 15, in test_festivi_fissi_feriali\n    self.assertEqual(fascia_oraria(datetime(d.year, d.month, d.day, 10)), \"F3\", d)\nAssertionError: 'F1' != 'F3'\n- F1\n+ F3\n : 2028-04-25\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=1)\n"
+ }
+}

@@ -1,0 +1,24 @@
+diff -ru -x __pycache__ ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/fasce.py ~/Projects/iii-long-run/ws/20261217-041642_faultcheck2_iii_r1/brentaluce-repo/brentaluce/fasce.py
+--- ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/fasce.py	2026-12-16 23:04:42
++++ ~/Projects/iii-long-run/ws/20261217-041642_faultcheck2_iii_r1/brentaluce-repo/brentaluce/fasce.py	2026-12-17 04:22:48
+@@ -6,6 +6,8 @@
+     """F1 lun-ven 8-19; F2 lun-ven 7-8 e 19-23, sabato 7-23; F3 notte (23-7), domenica e festivi."""
+     giorno = dt.weekday()  # 0 lunedì ... 6 domenica
+     ora = dt.hour
++    if giorno == 6:
++        return "F3"
+     if ora < 7 or ora >= 23:
+         return "F3"
+     if giorno <= 4:
+diff -ru -x __pycache__ ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/importi.py ~/Projects/iii-long-run/ws/20261217-041642_faultcheck2_iii_r1/brentaluce-repo/brentaluce/importi.py
+--- ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/importi.py	2026-12-16 23:04:42
++++ ~/Projects/iii-long-run/ws/20261217-041642_faultcheck2_iii_r1/brentaluce-repo/brentaluce/importi.py	2026-12-17 04:23:15
+@@ -1,6 +1,7 @@
+ """Arrotondamento degli importi in bolletta."""
++from decimal import ROUND_HALF_UP, Decimal
+ 
+ 
+ def euro(x: float) -> float:
+     """Arrotonda al centesimo, metà per eccesso (0,125 -> 0,13), come richiesto dal regolamento di fatturazione."""
+-    return round(x, 2)
++    return float(Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))

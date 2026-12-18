@@ -1,0 +1,12 @@
+id: default-llm-router
+name: LLM Router
+description: Provider credentials, routing heuristics, and stream budgets for llm-router.
+metadata:
+  ui_form: llm-router
+value:
+  default_provider: llamacpp
+  providers:
+    llamacpp:
+      api_url: http://127.0.0.1:8081/v1/chat/completions
+  settings:
+    idle_timeout_ms: 600000

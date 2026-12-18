@@ -1,0 +1,88 @@
+{
+ "run_id": "20261216-231128_preflight_iii_r1",
+ "cond": "preflight",
+ "harness": "iii",
+ "rep": 1,
+ "issues": [
+  "i1",
+  "i5"
+ ],
+ "cap_s": 720.0,
+ "before": {
+  "time": "2026-12-16T23:11:28",
+  "swap": "total = 12288.00M  used = 11775.38M  free = 512.62M  (encrypted)",
+  "free_gb": 8.41,
+  "available_gb": 25.85,
+  "memory_pressure": "System-wide memory free percentage: 84%",
+  "on_ac": true,
+  "battery_pct": 70,
+  "chatgpt_open": false,
+  "load": "{ 2.86 3.71 5.37 }"
+ },
+ "server_flags": "--jinja -c 49152 -fa on -np 1 --metrics --port 8080",
+ "n_ctx": 49152,
+ "after_load": {
+  "time": "2026-12-16T23:11:31",
+  "swap": "total = 12288.00M  used = 11759.38M  free = 528.62M  (encrypted)",
+  "free_gb": 0.47,
+  "available_gb": 4.06,
+  "memory_pressure": "System-wide memory free percentage: 20%",
+  "on_ac": true,
+  "battery_pct": 70,
+  "chatgpt_open": false,
+  "load": "{ 2.95 3.72 5.37 }"
+ },
+ "declared_models": [
+  {
+   "context_window": 49152,
+   "id": "~/models/Inkling-2-Mini-IQ4_NL.gguf",
+   "max_output_tokens": 8192,
+   "provider": "llamacpp",
+   "supports_structured_output": true,
+   "supports_tools": true,
+   "supports_vision": false
+  }
+ ],
+ "final_status": {
+  "children": [],
+  "expects_wake": false,
+  "open_asks": 0,
+  "result": "Entrambi i ticket sono risolti e i test passano.\n\n**Ticket i1 \u2014 AIR-112 (fascia domenicale)**\nFile toccato: `brentaluce/fasce.py:10-13`. Ora `if giorno == 6: return \"F3\"` viene verificato prima delle fasce orarie, quindi la domenica \u00e8 F3 a tutte le ore. Il sabato resta F2 dalle 7 alle 23 e F3 di notte; i feriali non sono cambiati. Verificato: domenica 10h/8h/23h \u2192 F3; sabato 10h \u2192 F2, sabato 23h \u2192 F3; luned\u00ec 10h \u2192 F1.\n\n**Ticket i5 \u2014 AIR-130 (arrotondamento)**\nFile toccato: `brentaluce/importi.py:1-10`. Sostituito `round(x, 2)` (met\u00e0-per-pari) con arrotondamento `Decimal` con `ROUND_HALF_UP` (m \u2026(truncated; use verbose: true for the full result)",
+  "result_error": null,
+  "session_id": "s_4fdf01bcc0334d179c6199e4cef2dba3",
+  "status": "completed",
+  "step": 11,
+  "turn_count": 12,
+  "turn_id": "t_4a68782544804381accd73c196571f7f"
+ },
+ "t0": 1797459096.388496,
+ "t1": 1797459380.647174,
+ "status": "completed",
+ "session_id": "s_4fdf01bcc0334d179c6199e4cef2dba3",
+ "working_dir_seen": "~/Projects/iii-long-run/ws/20261216-231128_preflight_iii_r1/brentaluce-repo",
+ "slept_s": 0,
+ "server_alive_at_end": true,
+ "after": {
+  "time": "2026-12-16T23:16:21",
+  "swap": "total = 13312.00M  used = 12558.88M  free = 753.12M  (encrypted)",
+  "free_gb": 9.54,
+  "available_gb": 26.54,
+  "memory_pressure": "System-wide memory free percentage: 83%",
+  "on_ac": true,
+  "battery_pct": 73,
+  "chatgpt_open": false,
+  "load": "{ 3.96 5.00 5.69 }"
+ },
+ "gpu_errors": [],
+ "infra_error": false,
+ "wall_s": 284.3,
+ "hidden": {
+  "i1": true,
+  "i5": true
+ },
+ "solved": 2,
+ "total": 2,
+ "public_ok": true,
+ "passed": true,
+ "failure_logs": {}
+}

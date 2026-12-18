@@ -1,0 +1,131 @@
+{
+ "run_id": "20261217-043431_L2_iii_r1",
+ "cond": "L2",
+ "harness": "iii",
+ "rep": 1,
+ "issues": [
+  "i1",
+  "i2",
+  "i3",
+  "i4",
+  "i5",
+  "i6",
+  "i7",
+  "i8"
+ ],
+ "cap_s": 6600.0,
+ "before": {
+  "time": "2026-12-17T04:34:31",
+  "swap": "total = 11264.00M  used = 10578.19M  free = 685.81M  (encrypted)",
+  "free_gb": 10.15,
+  "available_gb": 27.27,
+  "memory_pressure": "System-wide memory free percentage: 87%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 6.98 4.01 3.28 }"
+ },
+ "server_flags": "--jinja -c 49152 -fa on -np 1 --metrics --port 8080",
+ "kill_at": 15,
+ "down_at": 30,
+ "n_ctx": 49152,
+ "after_load": {
+  "time": "2026-12-17T04:34:35",
+  "swap": "total = 11264.00M  used = 10570.19M  free = 693.81M  (encrypted)",
+  "free_gb": 2.32,
+  "available_gb": 5.32,
+  "memory_pressure": "System-wide memory free percentage: 22%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 6.98 4.01 3.28 }"
+ },
+ "declared_models": [
+  {
+   "context_window": 49152,
+   "id": "~/models/Inkling-2-Mini-IQ4_NL.gguf",
+   "max_output_tokens": 8192,
+   "provider": "llamacpp",
+   "supports_structured_output": true,
+   "supports_tools": true,
+   "supports_vision": false
+  }
+ ],
+ "f1": {
+  "killed": 1797478855.590552,
+  "restarted": 1797478865.625463,
+  "resumed_alone": true,
+  "resumed_seen": 1797478972.3714402
+ },
+ "f2": {
+  "down": 1797479393.665348,
+  "gave_up": 1797479445.2232351,
+  "status": {
+   "children": [],
+   "expects_wake": false,
+   "failure": {
+    "code": "router/provider_transient",
+    "retryable": true
+   },
+   "open_asks": 0,
+   "result_error": "The provider temporarily failed while generating a response.",
+   "session_id": "s_a0f334c9bb9d46a4b1e17e85eedf8214",
+   "status": "failed",
+   "step": 30,
+   "turn_count": 31,
+   "turn_id": "t_adc36d61a565419d915a17e50e983558"
+  },
+  "nudged": 1797479458.673564
+ },
+ "final_status": {
+  "children": [],
+  "expects_wake": false,
+  "open_asks": 0,
+  "result": "Tutti e 8 i ticket sono risolti, con i test esistenti verdi (`3 tests, OK`).\n\nRiepilogo delle correzioni (nessuna modifica in `tests` o `data`):\n\n- **i1** (`brentaluce/fasce.py`): domenica tutta F3 \u2014 aggiunto il controllo `giorno == 6` prima delle fasce.\n- **i2** (`brentaluce/clienti.py`): `anni_pieni` ora conta anniversari compiuti: ricalcola l'anniversario dell'inizio per l'anno corrente e decrementa se il giorno non \u00e8 ancora compiuto; il 29 febbraio \u00e8 compiuto il 28 febbraio negli anni non bisestili. Verifica: Brugnara (dal 2022-12-20) ha 3 anni il 2026-01-01 e 4 dal 2026-12-20.\n- **i3** (` \u2026(truncated; use verbose: true for the full result)",
+  "result_error": null,
+  "session_id": "s_a0f334c9bb9d46a4b1e17e85eedf8214",
+  "status": "completed",
+  "step": 2,
+  "turn_count": 3,
+  "turn_id": "t_83ef779dbe5f4e5d89772365620a1e1b"
+ },
+ "t0": 1797478480.1894941,
+ "t1": 1797479504.407309,
+ "status": "completed",
+ "session_id": "s_a0f334c9bb9d46a4b1e17e85eedf8214",
+ "working_dir_seen": "~/Projects/iii-long-run/ws/20261217-043431_L2_iii_r1/brentaluce-repo",
+ "slept_s": 0,
+ "cut_by_window": false,
+ "server_alive_at_end": true,
+ "after": {
+  "time": "2026-12-17T04:51:45",
+  "swap": "total = 13312.00M  used = 9333.06M  free = 3978.94M  (encrypted)",
+  "free_gb": 10.86,
+  "available_gb": 27.89,
+  "memory_pressure": "System-wide memory free percentage: 85%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 1.16 1.86 2.66 }"
+ },
+ "gpu_errors": [],
+ "infra_error": false,
+ "wall_s": 1024.2,
+ "hidden": {
+  "i1": true,
+  "i2": false,
+  "i3": true,
+  "i4": true,
+  "i5": true,
+  "i6": true,
+  "i7": true,
+  "i8": true
+ },
+ "solved": 7,
+ "total": 8,
+ "public_ok": true,
+ "passed": false,
+ "failure_logs": {
+  "i2": "...F\n======================================================================\nFAIL: test_prima_dell_inizio (__main__.I2.test_prima_dell_inizio)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/t_/_d86ykpd5f18d1fsy3r81by00000gn/T/tmpi6c0elhr/test_i2.py\", line 26, in test_prima_dell_inizio\n    self.assertEqual(anni_pieni(c(date(2026, 5, 1)), date(2026, 1, 1)), 0)\nAssertionError: -1 != 0\n\n----------------------------------------------------------------------\nRan 4 tests in 0.002s\n\nFAILED (failures=1)\n"
+ }
+}

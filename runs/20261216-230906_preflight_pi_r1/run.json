@@ -1,0 +1,63 @@
+{
+ "run_id": "20261216-230906_preflight_pi_r1",
+ "cond": "preflight",
+ "harness": "pi",
+ "rep": 1,
+ "issues": [
+  "i1",
+  "i5"
+ ],
+ "cap_s": 720.0,
+ "before": {
+  "time": "2026-12-16T23:09:06",
+  "swap": "total = 8192.00M  used = 7152.06M  free = 1039.94M  (encrypted)",
+  "free_gb": 6.67,
+  "available_gb": 23.92,
+  "memory_pressure": "System-wide memory free percentage: 77%",
+  "on_ac": true,
+  "battery_pct": 69,
+  "chatgpt_open": false,
+  "load": "{ 2.62 4.31 5.86 }"
+ },
+ "server_flags": "--jinja -c 49152 -fa on -np 1 --metrics --port 8080",
+ "n_ctx": 49152,
+ "after_load": {
+  "time": "2026-12-16T23:09:09",
+  "swap": "total = 8192.00M  used = 7152.06M  free = 1039.94M  (encrypted)",
+  "free_gb": 0.07,
+  "available_gb": 2.14,
+  "memory_pressure": "System-wide memory free percentage: 11%",
+  "on_ac": true,
+  "battery_pct": 69,
+  "chatgpt_open": false,
+  "load": "{ 2.49 4.26 5.83 }"
+ },
+ "t0": 1797458949.977325,
+ "t1": 1797459077.4689522,
+ "status": "exit 0",
+ "slept_s": 0,
+ "server_alive_at_end": true,
+ "after": {
+  "time": "2026-12-16T23:11:17",
+  "swap": "total = 12288.00M  used = 11831.38M  free = 456.62M  (encrypted)",
+  "free_gb": 9.89,
+  "available_gb": 26.87,
+  "memory_pressure": "System-wide memory free percentage: 83%",
+  "on_ac": true,
+  "battery_pct": 69,
+  "chatgpt_open": false,
+  "load": "{ 3.02 3.77 5.41 }"
+ },
+ "gpu_errors": [],
+ "infra_error": false,
+ "wall_s": 127.5,
+ "hidden": {
+  "i1": true,
+  "i5": true
+ },
+ "solved": 2,
+ "total": 2,
+ "public_ok": true,
+ "passed": true,
+ "failure_logs": {}
+}

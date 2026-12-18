@@ -1,0 +1,46 @@
+# iii smoke test: harness loop against a local llama-server (via logging proxy on 8081).
+namespace: default
+startup_timeout: 360s
+
+engine:
+  url: ws://127.0.0.1:49134
+
+containers:
+  state:
+    worker: package://state
+    version: "latest"
+    working_dir: .
+  llm-router:
+    worker: package://llm-router
+    version: "latest"
+    start_after: [state]
+    env_file: ['./.env']
+  provider-llamacpp:
+    worker: package://provider-llamacpp
+    version: "latest"
+    start_after: [state, llm-router]
+  queue:
+    worker: package://queue
+    version: "latest"
+    working_dir: .
+  cron:
+    worker: package://cron
+    version: "latest"
+  shell:
+    worker: package://shell
+    version: "latest"
+    working_dir: .
+  session-manager:
+    worker: package://session-manager
+    version: "latest"
+  iii-directory:
+    worker: package://iii-directory
+    version: "latest"
+  context-manager:
+    worker: package://context-manager
+    version: "latest"
+    start_after: [llm-router]
+  harness:
+    worker: package://harness
+    version: "latest"
+    start_after: [context-manager, cron, iii-directory, llm-router, provider-llamacpp, queue, session-manager, shell, state]

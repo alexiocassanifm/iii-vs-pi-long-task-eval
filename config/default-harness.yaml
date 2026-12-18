@@ -1,0 +1,44 @@
+id: default-harness
+name: Harness
+description: 'Durable turn-loop settings: default turn cap and pending-call timeout, sub-agent depth/fan-out budgets, output-contract validation retries, the webhook-dedupe TTL, per-dependency RPC timeouts, stream coalescing, and the pending-sweep cron schedule.'
+metadata:
+  ui_form: harness
+value:
+  call_reconciliation: judge
+  co_author: true
+  context_timeout_ms: 320000
+  default_filesystem_root: ~/Projects/iii-long-run  # rewritten by run_long.py before every run
+  default_functions:
+    allow:
+    - '*'
+    deny: []
+    expose: agent_call
+  default_max_turns: 500
+  default_pending_timeout_ms: 1800000
+  descriptions:
+    agent_writes: true
+  dispatch_timeout_ms: 300000
+  filesystem_boundary: auto
+  folders_file_path: data/harness-folders.json
+  idem_ttl_secs: 86400
+  max_children: 8
+  max_depth: 3
+  max_result_bytes: 262144
+  max_transient_resumes: 3
+  max_validation_retries: 2
+  projects_file_path: data/harness-projects.json
+  prompt_cache_sections: true
+  router_timeout_ms: 1520000
+  session_timeout_ms: 10000
+  side_chat_functions:
+  - session::get
+  - session::messages-tail
+  - harness::status
+  - kanban::ticket::get
+  - kanban::ticket::list
+  - kanban::question::list
+  - coder::read-file
+  - memory::recall
+  stream_coalesce_ms: 150
+  sweep_expression: 0 0 0 * * *
+  turn_queue_concurrency: 64

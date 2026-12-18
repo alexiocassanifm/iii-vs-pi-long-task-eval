@@ -1,0 +1,162 @@
+diff -ru -x __pycache__ ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/bolletta.py ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/bolletta.py
+--- ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/bolletta.py	2026-12-16 23:04:42
++++ ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/bolletta.py	2026-12-16 23:26:03
+@@ -1,4 +1,5 @@
+ """Calcolo della bolletta mensile."""
++import calendar
+ from datetime import date, datetime
+ 
+ from .clienti import Cliente, anni_pieni
+@@ -6,7 +7,16 @@
+ from .fiscale import aliquota_iva
+ from .importi import euro
+ from .mora import penale
+-from .tariffe import ANNI_FEDELTA, COEFF_PERDITE, PREZZO_FASCIA, QUOTA_FISSA, SCONTO_LIVELLO
++from .tariffe import (
++    ACCESE_AZIENDA,
++    ACCESE_DOMESTICO,
++    ACCESE_DOMESTICO_ESENTE_KWH,
++    ANNI_FEDELTA,
++    COEFF_PERDITE,
++    PREZZO_FASCIA,
++    QUOTA_FISSA,
++    SCONTO_LIVELLO,
++)
+ 
+ 
+ def energia(letture: list[tuple[datetime, float]]) -> float:
+@@ -14,13 +24,40 @@
+     return sum(kwh * COEFF_PERDITE * PREZZO_FASCIA[fascia_oraria(t)] for t, kwh in letture)
+ 
+ 
+-def bolletta(c: Cliente, letture: list[tuple[datetime, float]], oggi: date, mesi_ritardo: int = 0) -> dict:
++def accise(c: Cliente, letture: list[tuple[datetime, float]]) -> float:
++    """Accise sui kWh letti (senza perdite di rete), senza sconto fedeltà."""
++    kwh_letti = sum(kwh for _, kwh in letture)
++    if c.tipo == "domestico":
++        return max(0.0, kwh_letti - ACCESE_DOMESTICO_ESENTE_KWH) * ACCESE_DOMESTICO
++    if c.tipo == "azienda":
++        return kwh_letti * ACCESE_AZIENDA
++    raise ValueError(f"Tipo di cliente sconosciuto: {c.tipo!r}")
++
++
++def quota_fissa(c: Cliente, periodo: tuple[date, date] | None = None) -> float:
++    """Quota fissa mensile, eventualmente proporzionale al periodo (estremi inclusi)."""
++    q = QUOTA_FISSA[c.tipo]
++    if periodo is None:
++        return q
++    inizio, fine = periodo
++    if fine < inizio:
++        raise ValueError("Il periodo ha fine precedente all'inizio")
++    if inizio.year != fine.year or inizio.month != fine.month:
++        raise ValueError("Il periodo deve stare nello stesso mese di calendario")
++    giorni_periodo = (fine - inizio).days + 1
++    giorni_mese = calendar.monthrange(inizio.year, inizio.month)[1]
++    return q * giorni_periodo / giorni_mese
++
++
++def bolletta(c: Cliente, letture: list[tuple[datetime, float]], oggi: date, mesi_ritardo: int = 0,
++             periodo: tuple[date, date] | None = None) -> dict:
+     costo = energia(letture)
+     if anni_pieni(c, oggi) >= ANNI_FEDELTA:
+         costo *= 1 - SCONTO_LIVELLO.get(c.livello, 0.0)
+-    imponibile = costo + QUOTA_FISSA[c.tipo]
++    accise_importo = accise(c, letture)
++    imponibile = costo + accise_importo + quota_fissa(c, periodo)
+     iva = imponibile * aliquota_iva(c.tipo)
+     totale = imponibile + iva
+     mora = penale(totale, mesi_ritardo)
+-    return {"cliente": c.codice, "energia": euro(costo), "imponibile": euro(imponibile), "iva": euro(iva),
+-            "mora": euro(mora), "totale": euro(totale + mora)}
++    return {"cliente": c.codice, "energia": euro(costo), "accise": euro(accise_importo), "imponibile": euro(imponibile),
++            "iva": euro(iva), "mora": euro(mora), "totale": euro(totale + mora)}
+diff -ru -x __pycache__ ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/clienti.py ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/clienti.py
+--- ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/clienti.py	2026-12-16 23:04:42
++++ ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/clienti.py	2026-12-16 23:22:07
+@@ -26,5 +26,14 @@
+ 
+ 
+ def anni_pieni(c: Cliente, oggi: date) -> int:
+-    """Anni di contratto compiuti alla data `oggi`."""
+-    return oggi.year - c.inizio_contratto.year
++    """Anni di contratto compiuti alla data `oggi` (anniversari compiuti)."""
++    n = 0
++    for year in range(c.inizio_contratto.year + 1, oggi.year + 1):
++        try:
++            anniv = date(year, c.inizio_contratto.month, c.inizio_contratto.day)
++        except ValueError:
++            # 29 febbraio: in anni non bisestili l'anniversario cade il 28 febbraio
++            anniv = date(year, 2, 28)
++        if anniv <= oggi:
++            n += 1
++    return n
+diff -ru -x __pycache__ ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/fasce.py ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/fasce.py
+--- ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/fasce.py	2026-12-16 23:04:42
++++ ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/fasce.py	2026-12-16 23:25:02
+@@ -1,12 +1,16 @@
+ """Fasce orarie ARERA semplificate."""
+ from datetime import datetime
+ 
++from .festivi import is_festivo
+ 
++
+ def fascia_oraria(dt: datetime) -> str:
+     """F1 lun-ven 8-19; F2 lun-ven 7-8 e 19-23, sabato 7-23; F3 notte (23-7), domenica e festivi."""
+     giorno = dt.weekday()  # 0 lunedì ... 6 domenica
+     ora = dt.hour
+     if ora < 7 or ora >= 23:
++        return "F3"
++    if giorno == 6 or is_festivo(dt.date()):
+         return "F3"
+     if giorno <= 4:
+         return "F1" if 8 <= ora < 19 else "F2"
+Only in ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce: festivi.py
+diff -ru -x __pycache__ ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/fiscale.py ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/fiscale.py
+--- ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/fiscale.py	2026-12-16 23:04:42
++++ ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/fiscale.py	2026-12-16 23:22:35
+@@ -1,6 +1,9 @@
+ """IVA sulle bollette luce."""
+-ALIQUOTA = {"domestico": 0.10, "business": 0.22}
++ALIQUOTA = {"domestico": 0.10, "azienda": 0.22}
+ 
+ 
+ def aliquota_iva(tipo_cliente: str) -> float:
+-    return ALIQUOTA.get(tipo_cliente, 0.10)
++    try:
++        return ALIQUOTA[tipo_cliente]
++    except KeyError:
++        raise ValueError(f"Tipo di cliente sconosciuto: {tipo_cliente!r}") from None
+diff -ru -x __pycache__ ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/importi.py ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/importi.py
+--- ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/importi.py	2026-12-16 23:04:42
++++ ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/importi.py	2026-12-16 23:22:52
+@@ -1,6 +1,8 @@
+ """Arrotondamento degli importi in bolletta."""
++from decimal import Decimal, ROUND_HALF_UP
+ 
+ 
+ def euro(x: float) -> float:
+-    """Arrotonda al centesimo, metà per eccesso (0,125 -> 0,13), come richiesto dal regolamento di fatturazione."""
+-    return round(x, 2)
++    """Arrotonda al centesimo, metà per eccesso in valore assoluto (0,125 -> 0,13; -0,125 -> -0,13)."""
++    q = Decimal(str(abs(x))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
++    return float(q) if x >= 0 else -float(q)
+diff -ru -x __pycache__ ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/mora.py ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/mora.py
+--- ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/mora.py	2026-12-16 23:04:42
++++ ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/mora.py	2026-12-16 23:22:22
+@@ -6,4 +6,4 @@
+     """Penale = importo x MORA_MENSILE per ogni mese di ritardo, al massimo MORA_TETTO dell'importo."""
+     if mesi_ritardo <= 0:
+         return 0.0
+-    return importo * MORA_MENSILE * mesi_ritardo
++    return min(importo * MORA_MENSILE * mesi_ritardo, importo * MORA_TETTO)
+diff -ru -x __pycache__ ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/tariffe.py ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/tariffe.py
+--- ~/Projects/local-ai-rd-iiilong/evals/tasks/public/t2-brentaluce/source/repo/brentaluce/tariffe.py	2026-12-16 23:04:42
++++ ~/Projects/iii-long-run/ws/20261216-231643_L1_pi_r1/brentaluce-repo/brentaluce/tariffe.py	2026-12-16 23:25:24
+@@ -11,3 +11,7 @@
+ MORA_TETTO = 0.10
+ # quota fissa mensile per tipo di cliente
+ QUOTA_FISSA = {"domestico": 7.90, "azienda": 18.40}
++# accise sull'energia (euro per kWh)
++ACCESE_DOMESTICO_ESENTE_KWH = 150.0
++ACCESE_DOMESTICO = 0.0227
++ACCESE_AZIENDA = 0.0125

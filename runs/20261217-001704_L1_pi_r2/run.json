@@ -1,0 +1,77 @@
+{
+ "run_id": "20261217-001704_L1_pi_r2",
+ "cond": "L1",
+ "harness": "pi",
+ "rep": 2,
+ "issues": [
+  "i1",
+  "i2",
+  "i3",
+  "i4",
+  "i5",
+  "i6",
+  "i7",
+  "i8"
+ ],
+ "cap_s": 5400.0,
+ "before": {
+  "time": "2026-12-17T00:17:04",
+  "swap": "total = 9216.00M  used = 7673.12M  free = 1542.88M  (encrypted)",
+  "free_gb": 7.1,
+  "available_gb": 24.58,
+  "memory_pressure": "System-wide memory free percentage: 84%",
+  "on_ac": true,
+  "battery_pct": 95,
+  "chatgpt_open": false,
+  "load": "{ 2.88 2.95 3.05 }"
+ },
+ "server_flags": "--jinja -c 49152 -fa on -np 1 --metrics --port 8080",
+ "n_ctx": 49152,
+ "after_load": {
+  "time": "2026-12-17T00:17:08",
+  "swap": "total = 9216.00M  used = 7673.12M  free = 1542.88M  (encrypted)",
+  "free_gb": 0.06,
+  "available_gb": 4.04,
+  "memory_pressure": "System-wide memory free percentage: 21%",
+  "on_ac": true,
+  "battery_pct": 95,
+  "chatgpt_open": false,
+  "load": "{ 2.88 2.95 3.05 }"
+ },
+ "t0": 1797463028.071878,
+ "t1": 1797463843.707026,
+ "status": "exit 0",
+ "slept_s": 0,
+ "server_alive_at_end": true,
+ "after": {
+  "time": "2026-12-17T00:30:44",
+  "swap": "total = 11264.00M  used = 10289.94M  free = 974.06M  (encrypted)",
+  "free_gb": 10.55,
+  "available_gb": 27.49,
+  "memory_pressure": "System-wide memory free percentage: 85%",
+  "on_ac": true,
+  "battery_pct": 98,
+  "chatgpt_open": false,
+  "load": "{ 3.64 3.53 3.38 }"
+ },
+ "gpu_errors": [],
+ "infra_error": false,
+ "wall_s": 815.6,
+ "hidden": {
+  "i1": true,
+  "i2": false,
+  "i3": true,
+  "i4": true,
+  "i5": true,
+  "i6": true,
+  "i7": true,
+  "i8": true
+ },
+ "solved": 7,
+ "total": 8,
+ "public_ok": true,
+ "passed": false,
+ "failure_logs": {
+  "i2": "...F\n======================================================================\nFAIL: test_prima_dell_inizio (__main__.I2.test_prima_dell_inizio)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/t_/_d86ykpd5f18d1fsy3r81by00000gn/T/tmpp53zbv3z/test_i2.py\", line 26, in test_prima_dell_inizio\n    self.assertEqual(anni_pieni(c(date(2026, 5, 1)), date(2026, 1, 1)), 0)\nAssertionError: -1 != 0\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nFAILED (failures=1)\n"
+ }
+}

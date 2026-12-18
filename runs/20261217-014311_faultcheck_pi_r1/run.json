@@ -1,0 +1,71 @@
+{
+ "run_id": "20261217-014311_faultcheck_pi_r1",
+ "cond": "faultcheck",
+ "harness": "pi",
+ "rep": 1,
+ "issues": [
+  "i1",
+  "i5"
+ ],
+ "cap_s": 900.0,
+ "before": {
+  "time": "2026-12-17T01:43:11",
+  "swap": "total = 8192.00M  used = 6901.75M  free = 1290.25M  (encrypted)",
+  "free_gb": 5.05,
+  "available_gb": 23.36,
+  "memory_pressure": "System-wide memory free percentage: 84%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 3.25 2.60 2.38 }"
+ },
+ "server_flags": "--jinja -c 49152 -fa on -np 1 --metrics --port 8080",
+ "kill_at": 5,
+ "down_at": 9,
+ "n_ctx": 49152,
+ "after_load": {
+  "time": "2026-12-17T01:43:15",
+  "swap": "total = 8192.00M  used = 6877.75M  free = 1314.25M  (encrypted)",
+  "free_gb": 0.06,
+  "available_gb": 3.31,
+  "memory_pressure": "System-wide memory free percentage: 17%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 3.23 2.60 2.38 }"
+ },
+ "t0": 1797468195.642418,
+ "t1": 1797468279.156557,
+ "status": "exit 0",
+ "f1": {
+  "killed": 1797468238.951232,
+  "restarted": 1797468248.962139
+ },
+ "slept_s": 0,
+ "server_alive_at_end": true,
+ "after": {
+  "time": "2026-12-17T01:44:39",
+  "swap": "total = 8192.00M  used = 7173.81M  free = 1018.19M  (encrypted)",
+  "free_gb": 9.59,
+  "available_gb": 26.88,
+  "memory_pressure": "System-wide memory free percentage: 85%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 2.37 2.47 2.35 }"
+ },
+ "gpu_errors": [],
+ "infra_error": false,
+ "wall_s": 83.5,
+ "hidden": {
+  "i1": true,
+  "i5": false
+ },
+ "solved": 1,
+ "total": 2,
+ "public_ok": true,
+ "passed": false,
+ "failure_logs": {
+  "i5": "FF.\n======================================================================\nFAIL: test_meta_per_eccesso (__main__.I5.test_meta_per_eccesso)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/t_/_d86ykpd5f18d1fsy3r81by00000gn/T/tmppmu9_5p8/test_i5.py\", line 9, in test_meta_per_eccesso\n    self.assertEqual(euro(0.125), 0.13)\nAssertionError: 0.12 != 0.13\n\n======================================================================\nFAIL: test_negativi (__main__.I5.test_negativi)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/t_/_d86ykpd5f18d1fsy3r81by00000gn/T/tmppmu9_5p8/test_i5.py\", line 14, in test_negativi\n    self.assertEqual(euro(-0.125), -0.13)\nAssertionError: -0.12 != -0.13\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n"
+ }
+}

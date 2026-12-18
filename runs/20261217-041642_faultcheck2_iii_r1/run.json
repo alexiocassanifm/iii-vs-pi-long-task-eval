@@ -1,0 +1,117 @@
+{
+ "run_id": "20261217-041642_faultcheck2_iii_r1",
+ "cond": "faultcheck2",
+ "harness": "iii",
+ "rep": 1,
+ "issues": [
+  "i1",
+  "i5"
+ ],
+ "cap_s": 720.0,
+ "before": {
+  "time": "2026-12-17T04:16:42",
+  "swap": "total = 9216.00M  used = 8121.12M  free = 1094.88M  (encrypted)",
+  "free_gb": 9.7,
+  "available_gb": 26.68,
+  "memory_pressure": "System-wide memory free percentage: 84%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 11.68 5.44 2.93 }"
+ },
+ "server_flags": "--jinja -c 49152 -fa on -np 1 --metrics --port 8080",
+ "kill_at": 5,
+ "down_at": 9,
+ "n_ctx": 49152,
+ "after_load": {
+  "time": "2026-12-17T04:16:46",
+  "swap": "total = 9216.00M  used = 8097.12M  free = 1118.88M  (encrypted)",
+  "free_gb": 1.79,
+  "available_gb": 4.62,
+  "memory_pressure": "System-wide memory free percentage: 20%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 10.82 5.37 2.92 }"
+ },
+ "declared_models": [
+  {
+   "context_window": 49152,
+   "id": "~/models/Inkling-2-Mini-IQ4_NL.gguf",
+   "max_output_tokens": 8192,
+   "provider": "llamacpp",
+   "supports_structured_output": true,
+   "supports_tools": true,
+   "supports_vision": false
+  }
+ ],
+ "f1": {
+  "killed": 1797477476.288178,
+  "restarted": 1797477486.324964,
+  "resumed_alone": true,
+  "resumed_seen": 1797477591.448925
+ },
+ "f2": {
+  "down": 1797477654.202471,
+  "gave_up": 1797477705.003526,
+  "status": {
+   "children": [],
+   "expects_wake": false,
+   "failure": {
+    "code": "router/provider_transient",
+    "retryable": true
+   },
+   "open_asks": 0,
+   "result_error": "The provider temporarily failed while generating a response.",
+   "session_id": "s_a4da5f0ca66047b5a7fc297b5a7ab666",
+   "status": "failed",
+   "step": 8,
+   "turn_count": 9,
+   "turn_id": "t_beb85c918c034c049cadd8350c379b60"
+  },
+  "nudged": 1797477719.208619
+ },
+ "final_status": {
+  "children": [],
+  "expects_wake": false,
+  "open_asks": 0,
+  "result": "Tutto fatto. Risultato finale:\n\n**Ticket i1 (AIR-112 \u00b7 Domenica fatturata in F2)** \u2014 Corretto in `brentaluce/fasce.py:10-11`: la domenica (`giorno == 6`) ora restituisce sempre `F3`, indipendentemente dall'ora. Sabato e feriali invariati. Verifica: domenica 2026-12-20 10:00 e 20:00 \u2192 `F3`; i test esistenti (feriali) restano verdi.\n\n**Ticket i5 (AIR-130 \u00b7 Centesimi arrotondati per difetto)** \u2014 Corretto in `brentaluce/importi.py`: `euro()` usa ora `Decimal(str(x)).quantize(Decimal(\"0.01\"), ROUND_HALF_UP)` invece di `round(x, 2)`. Verifica: `0.125 \u2192 0.13`, `2.675 \u2192 2.68`, `-0.125 \u2192 -0.13`, `-2.67 \u2026(truncated; use verbose: true for the full result)",
+  "result_error": null,
+  "session_id": "s_a4da5f0ca66047b5a7fc297b5a7ab666",
+  "status": "completed",
+  "step": 8,
+  "turn_count": 9,
+  "turn_id": "t_f95c273f41b842cdb1d9a94da1f2cd1f"
+ },
+ "t0": 1797477411.12489,
+ "t1": 1797477831.1870441,
+ "status": "completed",
+ "session_id": "s_a4da5f0ca66047b5a7fc297b5a7ab666",
+ "working_dir_seen": "~/Projects/iii-long-run/ws/20261217-041642_faultcheck2_iii_r1/brentaluce-repo",
+ "slept_s": 0,
+ "cut_by_window": false,
+ "server_alive_at_end": true,
+ "after": {
+  "time": "2026-12-17T04:23:52",
+  "swap": "total = 9216.00M  used = 8545.25M  free = 670.75M  (encrypted)",
+  "free_gb": 9.99,
+  "available_gb": 27.13,
+  "memory_pressure": "System-wide memory free percentage: 85%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 2.73 3.82 3.09 }"
+ },
+ "gpu_errors": [],
+ "infra_error": false,
+ "wall_s": 420.1,
+ "hidden": {
+  "i1": true,
+  "i5": true
+ },
+ "solved": 2,
+ "total": 2,
+ "public_ok": true,
+ "passed": true,
+ "failure_logs": {}
+}

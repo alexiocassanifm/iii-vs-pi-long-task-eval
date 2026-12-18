@@ -1,0 +1,83 @@
+{
+ "run_id": "20261217-053850_L2_pi_r3",
+ "cond": "L2",
+ "harness": "pi",
+ "rep": 3,
+ "issues": [
+  "i1",
+  "i2",
+  "i3",
+  "i4",
+  "i5",
+  "i6",
+  "i7",
+  "i8"
+ ],
+ "cap_s": 6600.0,
+ "before": {
+  "time": "2026-12-17T05:38:50",
+  "swap": "total = 10240.00M  used = 9320.94M  free = 919.06M  (encrypted)",
+  "free_gb": 9.49,
+  "available_gb": 26.89,
+  "memory_pressure": "System-wide memory free percentage: 86%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 3.19 3.28 3.30 }"
+ },
+ "server_flags": "--jinja -c 49152 -fa on -np 1 --metrics --port 8080",
+ "kill_at": 15,
+ "down_at": 30,
+ "n_ctx": 49152,
+ "after_load": {
+  "time": "2026-12-17T05:38:53",
+  "swap": "total = 10240.00M  used = 9168.94M  free = 1071.06M  (encrypted)",
+  "free_gb": 0.72,
+  "available_gb": 4.51,
+  "memory_pressure": "System-wide memory free percentage: 21%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 3.19 3.28 3.30 }"
+ },
+ "t0": 1797482333.363971,
+ "t1": 1797483109.658029,
+ "status": "exit 0",
+ "f1": {
+  "killed": 1797482769.3744268,
+  "restarted": 1797482779.388292
+ },
+ "f2": null,
+ "slept_s": 0,
+ "cut_by_window": false,
+ "server_alive_at_end": true,
+ "after": {
+  "time": "2026-12-17T05:51:50",
+  "swap": "total = 10240.00M  used = 9504.38M  free = 735.62M  (encrypted)",
+  "free_gb": 10.56,
+  "available_gb": 27.46,
+  "memory_pressure": "System-wide memory free percentage: 85%",
+  "on_ac": true,
+  "battery_pct": 100,
+  "chatgpt_open": false,
+  "load": "{ 3.01 3.33 3.30 }"
+ },
+ "gpu_errors": [],
+ "infra_error": false,
+ "wall_s": 776.3,
+ "hidden": {
+  "i1": true,
+  "i2": true,
+  "i3": true,
+  "i4": true,
+  "i5": true,
+  "i6": true,
+  "i7": true,
+  "i8": true
+ },
+ "solved": 8,
+ "total": 8,
+ "public_ok": true,
+ "passed": true,
+ "failure_logs": {}
+}
